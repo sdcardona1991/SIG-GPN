@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIG-GPN | Sistema de Gestión Integral - Guatemaltecos por la Nutrición</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js para gráficos estilo Power BI -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            gpn: {
+              navy: '#0B3547',
+              navyLight: '#134B63',
+              navyDark: '#072431',
+              lime: '#8DC63F',
+              limeDark: '#73A82B',
+              limeLight: '#EBF6DC',
+              teal: '#1D8A99',
+              amber: '#F59E0B',
+              coral: '#E11D48',
+              bg: '#F3F5F8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F3F5F8;
+      color: #0F172A;
+    }
+
+    /* Tarjetas estilo Power BI */
+    .pbi-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(11, 53, 71, 0.04);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .pbi-card:hover {
+      box-shadow: 0 6px 18px rgba(11, 53, 71, 0.08);
+    }
+
+    .pbi-kpi-accent {
+      border-top: 4px solid #8DC63F;
+    }
+
+    .pbi-kpi-accent-navy {
+      border-top: 4px solid #0B3547;
+    }
+
+    .pbi-kpi-accent-teal {
+      border-top: 4px solid #1D8A99;
+    }
+
+    /* Scrollbar refinado */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gpn-lime selection:text-gpn-navy">
+
+  <!-- ===================================================================== -->
+  <!-- PANTALLA DE ACCESO Y REGISTRO DE USUARIOS                             -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gpn-navyDark via-gpn-navy to-gpn-navyLight">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 fade-in">
+      
+      <!-- Panel Izquierdo: Identidad Corporativa Guatemaltecos por la Nutrición -->
+      <div class="lg:col-span-5 bg-slate-50 p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200">
+        <div>
+          <!-- Logo Vectorial Oficial Guatemaltecos por la Nutrición -->
+          <div class="mb-6">
+            <svg viewBox="0 0 380 115" class="w-full max-w-[270px] h-auto" role="img" aria-label="Logo Guatemaltecos por la Nutrición">
+              <!-- Mapa estilizado de Guatemala en Verde Lima -->
+              <path d="M36 12 L78 12 L78 52 L92 64 L82 88 L56 104 L30 98 L20 74 L26 48 L42 42 L24 31 L36 27 Z" fill="#8DC63F"/>
+              <!-- Silueta de Familia en Azul Marino -->
+              <circle cx="43" cy="56" r="6.5" fill="#0B3547"/>
+              <path d="M31 76 C31 67, 55 67, 55 76 L55 86 L31 86 Z" fill="#0B3547"/>
+              <circle cx="67" cy="54" r="6" fill="#0B3547"/>
+              <path d="M72 52 C77 56, 78 65, 74 71" stroke="#0B3547" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M57 76 C57 67, 77 67, 77 76 L77 86 L57 86 Z" fill="#0B3547"/>
+              <circle cx="55" cy="69" r="4.5" fill="#8DC63F"/>
+              <circle cx="55" cy="69" r="3.8" fill="#0B3547"/>
+              <path d="M47 86 C47 78, 63 78, 63 86 Z" fill="#0B3547"/>
+
+              <!-- Tipografía Institucional -->
+              <text x="104" y="42" font-family="Inter, sans-serif" font-weight="800" font-size="23" fill="#0B3547" letter-spacing="-0.5">GUATEMALTECOS</text>
+              <text x="104" y="68" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#0B3547">POR LA</text>
+              <text x="169" y="69" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#0B3547" letter-spacing="-0.5">NUTRICIÓN</text>
+
+              <!-- Emblema hexagonal Castillo / Alianza -->
+              <polygon points="118,77 131,84 131,99 118,106 105,99 105,84" fill="none" stroke="#0B3547" stroke-width="1.8"/>
+              <rect x="111" y="88" width="14" height="10" fill="#0B3547"/>
+              <rect x="111" y="85" width="3" height="3" fill="#0B3547"/>
+              <rect x="116.5" y="85" width="3" height="3" fill="#0B3547"/>
+              <rect x="122" y="85" width="3" height="3" fill="#0B3547"/>
+
+              <!-- Lema -->
+              <text x="139" y="96" font-family="Inter, sans-serif" font-weight="700" font-size="12.5" fill="#0B3547" letter-spacing="0.8">¡UN LLAMADO A LA ACCIÓN!</text>
+            </svg>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gpn-limeLight text-gpn-navy mb-3">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-gpn-limeDark"></i>
+            Sistema de Gestión Integral (SIG-GPN)
+          </span>
+
+          <h1 class="text-xl font-bold text-gpn-navy leading-snug mb-2">
+            Plataforma de Políticas, Objetivos e Indicadores de Desempeño
+          </h1>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Gestione la política institucional con intenciones separadas, objetivos estratégicos vinculados, matriz de indicadores con fórmulas y seguimiento histórico de 5 años (2022–2026) con analítica estilo Power BI.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-slate-200">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Credenciales de Acceso Rápido</p>
+          <div class="space-y-1.5 text-xs">
+            <button type="button" onclick="fillDemoUser('admin', 'gpn2026')" class="w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-gpn-lime transition flex items-center justify-between">
+              <span><strong class="text-gpn-navy">admin</strong> / gpn2026</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-gpn-navy text-white font-medium">Administrador</span>
+            </button>
+            <button type="button" onclick="fillDemoUser('monitoreo', 'nutricion26')" class="w-full text-left px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-gpn-lime transition flex items-center justify-between">
+              <span><strong class="text-gpn-navy">monitoreo</strong> / nutricion26</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-gpn-limeLight text-gpn-navy font-medium">Editor MEAL</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Derecho: Formulario Login / Registro de Nuevo Usuario -->
+      <div class="lg:col-span-7 p-8 flex flex-col justify-center">
+        <!-- Tabs Login / Registro -->
+        <div class="flex p-1 bg-slate-100 rounded-xl mb-6">
+          <button id="tab-login-btn" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-gpn-navy shadow-xs transition">
+            Iniciar Sesión
+          </button>
+          <button id="tab-register-btn" type="button" onclick="switchAuthTab('register')" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-gpn-navy transition">
+            Crear Nuevo Usuario
+          </button>
+        </div>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Usuario</label>
+            <div class="relative">
+              <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+              <input id="login-username" type="text" required placeholder="Ej. admin" class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime focus:border-gpn-navy" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
+              <input id="login-password" type="password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime focus:border-gpn-navy" />
+            </div>
+          </div>
+
+          <div id="login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <span>Ingresar al Sistema de Gestión</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-gpn-lime"></i>
+          </button>
+        </form>
+
+        <!-- Formulario de Registro de Nuevo Usuario -->
+        <form id="register-form" onsubmit="handlePublicRegister(event)" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre Completo</label>
+              <input id="reg-fullname" type="text" required placeholder="Ej. María Fernanda López" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Usuario de Acceso</label>
+              <input id="reg-username" type="text" required placeholder="Ej. mlopez" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+              <input id="reg-password" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Rol en el Sistema</label>
+              <select id="reg-role" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-gpn-lime">
+                <option value="Editor">Editor (Registrar y Editar)</option>
+                <option value="Administrador">Administrador (Control Total)</option>
+                <option value="Consultor">Consultor (Solo Lectura)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Área / Macroproceso</label>
+            <input id="reg-area" type="text" required placeholder="Ej. Monitoreo, Evaluación y Calidad" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime" />
+          </div>
+
+          <div id="register-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gpn-lime hover:bg-gpn-limeDark text-gpn-navy font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Crear Usuario e Ingresar</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APLICACIÓN PRINCIPAL (DASHBOARD & MÓDULOS DE GESTIÓN)                 -->
+  <!-- ===================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Sidebar de Navegación -->
+    <aside id="sidebar" class="w-full lg:w-72 bg-gpn-navy text-white flex flex-col shrink-0 transition-all z-30">
+      <!-- Encabezado con Logo en fondo claro redondeado -->
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
+        <div class="bg-white rounded-xl px-3 py-2 flex items-center gap-2 w-full">
+          <svg viewBox="0 0 380 115" class="w-44 h-auto" role="img" aria-label="Guatemaltecos por la Nutrición">
+            <path d="M36 12 L78 12 L78 52 L92 64 L82 88 L56 104 L30 98 L20 74 L26 48 L42 42 L24 31 L36 27 Z" fill="#8DC63F"/>
+            <circle cx="43" cy="56" r="6.5" fill="#0B3547"/>
+            <path d="M31 76 C31 67, 55 67, 55 76 L55 86 L31 86 Z" fill="#0B3547"/>
+            <circle cx="67" cy="54" r="6" fill="#0B3547"/>
+            <path d="M57 76 C57 67, 77 67, 77 76 L77 86 L57 86 Z" fill="#0B3547"/>
+            <circle cx="55" cy="69" r="3.8" fill="#0B3547"/>
+            <path d="M47 86 C47 78, 63 78, 63 86 Z" fill="#0B3547"/>
+            <text x="104" y="42" font-family="Inter, sans-serif" font-weight="800" font-size="23" fill="#0B3547">GUATEMALTECOS</text>
+            <text x="104" y="68" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#0B3547">POR LA</text>
+            <text x="169" y="69" font-family="Inter, sans-serif" font-weight="800" font-size="25" fill="#0B3547">NUTRICIÓN</text>
+            <polygon points="118,77 131,84 131,99 118,106 105,99 105,84" fill="none" stroke="#0B3547" stroke-width="1.8"/>
+            <rect x="111" y="88" width="14" height="10" fill="#0B3547"/>
+            <text x="139" y="96" font-family="Inter, sans-serif" font-weight="700" font-size="12.5" fill="#0B3547">¡UN LLAMADO A LA ACCIÓN!</text>
+          </svg>
+        </div>
+        <button onclick="toggleMobileMenu()" class="lg:hidden ml-2 p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Menú de Navegación -->
+      <nav id="sidebar-nav" class="hidden lg:flex flex-col flex-1 p-4 space-y-1.5">
+        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gpn-lime/90">
+          Analítica y Seguimiento
+        </div>
+        <button onclick="navigateTo('dashboard')" data-route="dashboard" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-gpn-lime text-gpn-navy shadow-xs">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Tablero Power BI</span>
+        </button>
+        <button onclick="navigateTo('datos')" data-route="datos" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">
+          <i data-lucide="calendar-range" class="w-4 h-4"></i>
+          <span>Registro Mensual (5 Años)</span>
+        </button>
+
+        <div class="pt-4 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gpn-lime/90">
+          Estructura del Sistema
+        </div>
+        <button onclick="navigateTo('politicas')" data-route="politicas" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Política e Intenciones</span>
+        </button>
+        <button onclick="navigateTo('objetivos')" data-route="objetivos" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          <span>Objetivos del SGC</span>
+        </button>
+        <button onclick="navigateTo('indicadores')" data-route="indicadores" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">
+          <i data-lucide="gauge" class="w-4 h-4"></i>
+          <span>Indicadores y Fórmulas</span>
+        </button>
+
+        <div class="pt-4 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gpn-lime/90">
+          Seguridad y Control
+        </div>
+        <button onclick="navigateTo('usuarios')" data-route="usuarios" class="nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Usuarios y Contraseñas</span>
+        </button>
+
+        <!-- Tarjeta de Respaldo y Exportación -->
+        <div class="mt-auto pt-6">
+          <div class="p-3.5 rounded-xl bg-gpn-navyDark/80 border border-white/10 space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-semibold text-gpn-lime">
+              <i data-lucide="database" class="w-4 h-4"></i>
+              <span>Respaldo Institucional</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+              Exporte toda la estructura de políticas, objetivos, indicadores y datos de 5 años.
+            </p>
+            <button onclick="exportSystemJSON()" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Exportar JSON Completo</span>
+            </button>
+          </div>
+
+          <!-- Perfil Activo -->
+          <div class="mt-3 p-3 rounded-xl bg-white/5 flex items-center justify-between">
+            <div class="min-w-0">
+              <p id="sidebar-user-name" class="text-xs font-bold text-white truncate">Usuario</p>
+              <p id="sidebar-user-role" class="text-[11px] text-gpn-lime truncate">Rol</p>
+            </div>
+            <button onclick="handleLogout()" title="Cerrar Sesión" class="p-2 rounded-lg hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Topbar Estilo Power BI -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-gpn-lime"></span>
+            <h2 id="page-title" class="text-base sm:text-lg font-bold text-gpn-navy">Tablero Ejecutivo de Desempeño (Estilo Power BI)</h2>
+          </div>
+          <p id="page-subtitle" class="text-xs text-slate-500">Monitoreo integral de políticas, objetivos e indicadores de Guatemaltecos por la Nutrición</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Indicador de Sincronización en la Nube en Tiempo Real -->
+          <div id="cloud-sync-badge" class="flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200 text-xs font-semibold" title="Estado de sincronización multiusuario en tiempo real">
+            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            <span id="cloud-sync-text">Conectando nube...</span>
+          </div>
+
+          <!-- Selector Global de Año (5 Años: 2022 - 2026) -->
+          <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-gpn-navy"></i>
+            <span class="text-xs font-semibold text-slate-600">Año:</span>
+            <select id="global-year-select" onchange="onGlobalFilterChange()" class="bg-transparent text-xs font-bold text-gpn-navy focus:outline-none cursor-pointer">
+              <option value="2026" selected>2026 (Actual)</option>
+              <option value="2025">2025</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+              <option value="2022">2022</option>
+            </select>
+          </div>
+
+          <!-- Filtro Global de Macroproceso -->
+          <div class="flex items-center gap-1.5 bg-slate-100 px-3 py-1.5 rounded-xl border border-slate-200">
+            <i data-lucide="filter" class="w-3.5 h-3.5 text-gpn-navy"></i>
+            <select id="global-macro-select" onchange="onGlobalFilterChange()" class="bg-transparent text-xs font-semibold text-gpn-navy focus:outline-none max-w-[180px] sm:max-w-[230px] truncate cursor-pointer">
+              <option value="ALL">Todos los Macroprocesos</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Contenedor de Vistas -->
+      <div class="p-4 sm:p-6 lg:p-8 flex-1 space-y-6 max-w-[1600px] w-full mx-auto">
+
+        <!-- =============================================================== -->
+        <!-- VISTA 1: TABLERO POWER BI                                       -->
+        <!-- =============================================================== -->
+        <div id="view-dashboard" class="space-y-6 fade-in">
+          <!-- KPI Cards Superiores -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" id="dashboard-kpis"></div>
+
+          <!-- Fila Principal de Gráficos Power BI -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Gráfico 1: Cumplimiento por Macroproceso -->
+            <div class="pbi-card p-5 lg:col-span-7 flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-sm font-bold text-gpn-navy">Desempeño Ponderado por Macroproceso (%)</h3>
+                  <p class="text-xs text-slate-500">Comparativo entre resultado alcanzado y meta institucional</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-gpn-limeLight text-gpn-navy text-[11px] font-bold">Power BI Visual</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-macro-summary"></canvas>
+              </div>
+            </div>
+
+            <!-- Gráfico 2: Tendencia Mensual Consolidada -->
+            <div class="pbi-card p-5 lg:col-span-5 flex flex-col">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-sm font-bold text-gpn-navy">Evolución Mensual del Sistema</h3>
+                  <p class="text-xs text-slate-500">Índice global mensual Enero – Diciembre</p>
+                </div>
+                <span id="badge-chart-year" class="px-2.5 py-1 rounded-lg bg-slate-100 text-gpn-navy text-[11px] font-bold">2026</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-monthly-trend"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjetas Individuales de Indicadores con Tipo de Gráfico Configurado (Barras, Líneas, Pie) -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-gpn-navy">Panel de Indicadores de Desempeño (Visualización Personalizada)</h3>
+                <p class="text-xs text-slate-500">Cada indicador se renderiza según su tipo de gráfico configurado (Barras, Líneas o Circular/Pie) y fórmula</p>
+              </div>
+              <button onclick="navigateTo('indicadores')" class="px-3.5 py-2 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-gpn-lime"></i> Configurar Indicadores
+              </button>
+            </div>
+            <div id="dashboard-indicator-cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 2: POLÍTICA E INTENCIONES SEPARADAS                       -->
+        <!-- =============================================================== -->
+        <div id="view-politicas" class="hidden space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-gpn-navy">Política del Sistema de Gestión e Intenciones Separadas</h3>
+              <p class="text-xs text-slate-500">Documente la política institucional y desglose cada intención por separado para asociarla a los objetivos.</p>
+            </div>
+            <button onclick="openPolicyModal()" class="px-4 py-2.5 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-gpn-lime"></i> Nueva Política
+            </button>
+          </div>
+          <div id="policies-container" class="space-y-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 3: OBJETIVOS DEL SISTEMA DE GESTIÓN                       -->
+        <!-- =============================================================== -->
+        <div id="view-objetivos" class="hidden space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-gpn-navy">Objetivos del Sistema de Gestión</h3>
+              <p class="text-xs text-slate-500">Objetivos estratégicos y operativos vinculados directamente a la Política e Intención correspondiente.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-obj-policy" onchange="renderObjectivesView()" class="px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime">
+                <option value="ALL">Todas las Políticas</option>
+              </select>
+              <button onclick="openObjectiveModal()" class="px-4 py-2.5 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+                <i data-lucide="plus-circle" class="w-4 h-4 text-gpn-lime"></i> Nuevo Objetivo
+              </button>
+            </div>
+          </div>
+          <div id="objectives-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 4: INDICADORES DE DESEMPEÑO Y FÓRMULAS                    -->
+        <!-- =============================================================== -->
+        <div id="view-indicadores" class="hidden space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-gpn-navy">Matriz de Indicadores de Desempeño</h3>
+              <p class="text-xs text-slate-500">Defina macroproceso, objetivo asociado, meta, peso (%), fórmula (numerador/denominador), dimensional y tipo de gráfico Power BI.</p>
+            </div>
+            <button onclick="openIndicatorModal()" class="px-4 py-2.5 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-gpn-lime"></i> Crear Indicador
+            </button>
+          </div>
+          <div id="indicators-container" class="space-y-4"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 5: REGISTRO MENSUAL E HISTÓRICO DE 5 AÑOS (2022 - 2026)   -->
+        <!-- =============================================================== -->
+        <div id="view-datos" class="hidden space-y-6 fade-in">
+          <div class="pbi-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+              <div class="flex-1 min-w-[240px]">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Seleccionar Indicador a Registrar / Consultar</label>
+                <select id="data-indicator-select" onchange="renderDataEntryView()" class="w-full px-3.5 py-2.5 text-sm font-semibold text-gpn-navy bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gpn-lime"></select>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Año Histórico (5 Años)</label>
+                <select id="data-year-select" onchange="syncYearFromDataView()" class="px-4 py-2.5 text-sm font-bold text-gpn-navy bg-gpn-limeLight border border-gpn-lime rounded-xl focus:outline-none">
+                  <option value="2026">2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                  <option value="2022">2022</option>
+                </select>
+              </div>
+
+              <div class="flex items-end gap-2">
+                <button onclick="exportMonthlyCSV()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-gpn-navy text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i> Exportar CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Ficha Técnica Rápida del Indicador Seleccionado -->
+            <div id="data-indicator-meta-box" class="mt-4 grid grid-cols-1 md:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs"></div>
+
+            <!-- Tabla Editable Mensual (Enero - Diciembre) -->
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="bg-gpn-navy text-white text-xs">
+                    <th class="py-3 px-3.5 rounded-tl-xl font-semibold">Mes</th>
+                    <th class="py-3 px-3.5 font-semibold">Numerador (Dato)</th>
+                    <th class="py-3 px-3.5 font-semibold">Denominador (Dato)</th>
+                    <th class="py-3 px-3.5 font-semibold">Resultado Calculado</th>
+                    <th class="py-3 px-3.5 font-semibold">Meta</th>
+                    <th class="py-3 px-3.5 rounded-tr-xl font-semibold">Estado / Cumplimiento</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-data-tbody" class="divide-y divide-slate-200 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Gráficos Analíticos del Indicador: Mensual + Histórico 5 Años -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="pbi-card p-5 lg:col-span-7">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h4 class="text-sm font-bold text-gpn-navy">Comportamiento Mensual del Indicador</h4>
+                  <p class="text-xs text-slate-500">Visualización según tipo de gráfico configurado en el indicador</p>
+                </div>
+                <span id="data-chart-type-badge" class="px-2.5 py-1 rounded-lg bg-gpn-limeLight text-gpn-navy text-[11px] font-bold">Barras</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-single-monthly"></canvas>
+              </div>
+            </div>
+
+            <div class="pbi-card p-5 lg:col-span-5">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h4 class="text-sm font-bold text-gpn-navy">Comparativo Histórico (5 Años: 2022–2026)</h4>
+                  <p class="text-xs text-slate-500">Promedio anual vs Meta institucional</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-gpn-navy text-[11px] font-bold">Serie 5 Años</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="chart-single-5years"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- VISTA 6: ADMINISTRACIÓN DE USUARIOS Y CONTRASEÑAS               -->
+        <!-- =============================================================== -->
+        <div id="view-usuarios" class="hidden space-y-6 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-bold text-gpn-navy">Control de Acceso, Usuarios y Contraseñas</h3>
+              <p class="text-xs text-slate-500">Cree nuevos usuarios, asigne permisos por rol (Administrador, Editor, Consultor) y administre contraseñas.</p>
+            </div>
+            <button onclick="openUserModal()" class="px-4 py-2.5 rounded-xl bg-gpn-navy hover:bg-gpn-navyLight text-white text-xs font-semibold flex items-center gap-1.5 shadow-xs transition">
+              <i data-lucide="user-plus" class="w-4 h-4 text-gpn-lime"></i> Crear Nuevo Usuario
+            </button>
+          </div>
+
+          <!-- Barra de Identificador de Sesión Multiusuario -->
+          <div class="pbi-card p-4 bg-slate-50/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+              <i data-lucide="cloud-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+              <span class="text-slate-600">ID de Dispositivo / Sesión Sincronizada:</span>
+              <code id="session-uid-display" class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-gpn-navy select-all">Conectando...</code>
+            </div>
+            <button type="button" onclick="copySessionId()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-gpn-navy font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ID
+            </button>
+          </div>
+
+          <div class="pbi-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-gpn-navy text-white text-xs">
+                    <th class="py-3.5 px-4 font-semibold">Nombre Completo</th>
+                    <th class="py-3.5 px-4 font-semibold">Usuario</th>
+                    <th class="py-3.5 px-4 font-semibold">Contraseña</th>
+                    <th class="py-3.5 px-4 font-semibold">Rol</th>
+                    <th class="py-3.5 px-4 font-semibold">Área / Proceso</th>
+                    <th class="py-3.5 px-4 font-semibold">Estado</th>
+                    <th class="py-3.5 px-4 font-semibold text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody" class="divide-y divide-slate-200 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GENÉRICO REUTILIZABLE (CRUD SIN ALERT/CONFIRM NATIVO)           -->
+  <!-- ===================================================================== -->
+  <div id="form-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden fade-in">
+      <div class="px-6 py-4 bg-gpn-navy text-white flex items-center justify-between">
+        <h3 id="modal-title" class="text-base font-bold">Formulario</h3>
+        <button onclick="closeFormModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificaciones -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE APLICACIÓN, SINCRONIZACIÓN EN LA NUBE Y GRÁFICOS POWER BI   -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const MONTHS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+    const YEARS = [2022, 2023, 2024, 2025, 2026];
+
+    // Configuración de Firebase integrada para publicación web pública
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kpi-gpn-2026';
+    const firebaseConfig = {
+      apiKey: "AIzaSyCAWq2TOLjzhnm11-FLY7wkbjCA4F55UaM",
+      authDomain: "kpi-gpn-2026.firebaseapp.com",
+      projectId: "kpi-gpn-2026",
+      storageBucket: "kpi-gpn-2026.firebasestorage.app",
+      messagingSenderId: "671562967534",
+      appId: "1:671562967534:web:85159b7c505bbaf75e86ff"
+    };
+    const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+    let db = null;
+    let auth = null;
+    let cloudUser = null;
+    let isCloudReady = false;
+
+    // Registro de instancias Chart.js para destruirlas limpiamente antes de redibujar
+    const chartInstances = {};
+
+    // Estado Principal en Memoria con Datos Precargados de Guatemaltecos por la Nutrición
+    const state = {
+      currentUser: null,
+      activeRoute: 'dashboard',
+      selectedYear: 2026,
+      selectedMacro: 'ALL',
+      selectedIndicatorId: 'IND-01',
+      users: [
+        {
+          id: 'USR-01',
+          fullname: 'Coordinación General SIG',
+          username: 'admin',
+          password: 'gpn2026',
+          role: 'Administrador',
+          area: 'Dirección Ejecutiva y Calidad',
+          active: true
+        },
+        {
+          id: 'USR-02',
+          fullname: 'Equipo Monitoreo y Evaluación',
+          username: 'monitoreo',
+          password: 'nutricion26',
+          role: 'Editor',
+          area: 'Monitoreo, Evaluación y Calidad (MEAL)',
+          active: true
+        },
+        {
+          id: 'USR-03',
+          fullname: 'Junta Directiva / Auditoría',
+          username: 'direccion',
+          password: 'gpn2025',
+          role: 'Consultor',
+          area: 'Gobernanza Institucional',
+          active: true
+        }
+      ],
+      policies: [
+        {
+          id: 'POL-01',
+          code: 'POL-SIG-001',
+          version: 'v3.0 - 2026',
+          title: 'Política Integral de Calidad, Impacto Nutricional y Desarrollo Comunitario',
+          description: 'En Guatemaltecos por la Nutrición nos comprometemos a erradicar la desnutrición infantil mediante intervenciones integrales basadas en evidencia científica, atención primaria en salud y nutrición, seguridad alimentaria, acceso a agua segura y educación comunitaria sostenible, garantizando la mejora continua de nuestro Sistema de Gestión.',
+          intentions: [
+            {
+              id: 'INT-01',
+              code: 'INT-1.1',
+              title: 'Atención Primaria en Salud y Recuperación Nutricional Oportuna',
+              detail: 'Garantizar el tamizaje, diagnóstico temprano y recuperación efectiva de niños menores de 5 años con desnutrición aguda y prevención de desnutrición crónica mediante Campamentos Nutrimóviles.'
+            },
+            {
+              id: 'INT-02',
+              code: 'INT-1.2',
+              title: 'Seguridad Alimentaria, Agua Segura y Entornos Saludables',
+              detail: 'Fortalecer la disponibilidad de alimentos nutritivos en el hogar, el acceso a agua apta para consumo humano y saneamiento básico en las comunidades priorizadas.'
+            },
+            {
+              id: 'INT-03',
+              code: 'INT-1.3',
+              title: 'Cambio de Comportamiento y Empoderamiento Familiar',
+              detail: 'Promover prácticas clave de lactancia materna exclusiva, alimentación complementaria adecuada e higiene mediante consejería familiar continua.'
+            },
+            {
+              id: 'INT-04',
+              code: 'INT-1.4',
+              title: 'Excelencia Operativa, Transparencia y Mejora Continua del SGC',
+              detail: 'Asegurar la calidad del dato, el cumplimiento de requisitos legales y la eficiencia operativa en todos los macroprocesos institucionales.'
+            }
+          ]
+        }
+      ],
+      objectives: [
+        {
+          id: 'OBJ-01',
+          code: 'OBJ-SGC-01',
+          policyId: 'POL-01',
+          intentionId: 'INT-01',
+          name: 'Alcanzar al menos el 90% de recuperación nutricional efectiva en niños atendidos',
+          description: 'Asegurar el seguimiento clínico-nutricional continuo de niños con desnutrición aguda hasta alcanzar su estado nutricional normal.',
+          owner: 'Dirección Médica y Nutricional',
+          deadline: '2026-12-31'
+        },
+        {
+          id: 'OBJ-02',
+          code: 'OBJ-SGC-02',
+          policyId: 'POL-01',
+          intentionId: 'INT-01',
+          name: 'Mantener cobertura superior al 92% en controles de crecimiento y suplementación',
+          description: 'Cumplir con el esquema de monitoreo mensual de peso/talla y entrega de micronutrientes en menores de 5 años y mujeres gestantes.',
+          owner: 'Coordinación Campamentos Nutrimóviles',
+          deadline: '2026-12-31'
+        },
+        {
+          id: 'OBJ-03',
+          code: 'OBJ-SGC-03',
+          policyId: 'POL-01',
+          intentionId: 'INT-02',
+          name: 'Incrementar al 85% los hogares con acceso efectivo a agua segura y saneamiento',
+          description: 'Implementar sistemas de filtración, almacenamiento seguro y saneamiento básico con verificación periódica de calidad de agua.',
+          owner: 'Coordinación de Agua, Saneamiento e Higiene (WASH)',
+          deadline: '2026-12-31'
+        },
+        {
+          id: 'OBJ-04',
+          code: 'OBJ-SGC-04',
+          policyId: 'POL-01',
+          intentionId: 'INT-02',
+          name: 'Asegurar el 88% de operatividad y producción en módulos de seguridad alimentaria',
+          description: 'Consolidar huertos familiares, módulos avícolas y producción de alimentos ricos en proteína y micronutrientes.',
+          owner: 'Coordinación de Seguridad Alimentaria',
+          deadline: '2026-12-31'
+        },
+        {
+          id: 'OBJ-05',
+          code: 'OBJ-SGC-05',
+          policyId: 'POL-01',
+          intentionId: 'INT-03',
+          name: 'Lograr al menos 85% de adopción de prácticas clave de alimentación e higiene',
+          description: 'Capacitar y acompañar a madres y cuidadores en lactancia materna exclusiva, alimentación complementaria y lavado de manos.',
+          owner: 'Coordinación de Educación y Cambio de Comportamiento',
+          deadline: '2026-12-31'
+        },
+        {
+          id: 'OBJ-06',
+          code: 'OBJ-SGC-06',
+          policyId: 'POL-01',
+          intentionId: 'INT-04',
+          name: 'Garantizar el 95% de confiabilidad y oportunidad en reportes de monitoreo',
+          description: 'Validar mensualmente los registros operativos y auditorías internas de calidad del dato en campo.',
+          owner: 'Jefatura de Monitoreo, Evaluación y Calidad',
+          deadline: '2026-12-31'
+        }
+      ],
+      indicators: [
+        {
+          id: 'IND-01',
+          objectiveId: 'OBJ-01',
+          macroprocess: 'Atención Primaria en Salud y Nutrición',
+          name: 'Tasa de Recuperación de Desnutrición Aguda',
+          numeratorDesc: 'Número de niños menores de 5 años recuperados de desnutrición aguda',
+          denominatorDesc: 'Total de niños menores de 5 años ingresados al programa de recuperación',
+          meta: 90,
+          weight: 25,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'line'
+        },
+        {
+          id: 'IND-02',
+          objectiveId: 'OBJ-02',
+          macroprocess: 'Atención Primaria en Salud y Nutrición',
+          name: 'Cobertura de Control Mensual de Crecimiento y Suplementación',
+          numeratorDesc: 'Niños < 5 años y gestantes con control nutricional y suplementación completa',
+          denominatorDesc: 'Total de población objetivo censada en las comunidades atendidas',
+          meta: 92,
+          weight: 20,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'bar'
+        },
+        {
+          id: 'IND-03',
+          objectiveId: 'OBJ-03',
+          macroprocess: 'Agua, Saneamiento e Higiene (WASH)',
+          name: 'Hogares con Acceso y Uso Efectivo de Agua Segura',
+          numeratorDesc: 'Hogares con filtro activo y prueba de agua libre de coliformes',
+          denominatorDesc: 'Total de hogares beneficiarios evaluados en el período',
+          meta: 85,
+          weight: 15,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'pie'
+        },
+        {
+          id: 'IND-04',
+          objectiveId: 'OBJ-04',
+          macroprocess: 'Seguridad Alimentaria y Medios de Vida',
+          name: 'Eficacia de Módulos Productivos de Alimentos Nutritivos',
+          numeratorDesc: 'Hogares con módulos agropecuarios/huertos activos y cosecha comprobada',
+          denominatorDesc: 'Total de hogares con módulos implementados en el territorio',
+          meta: 88,
+          weight: 15,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'bar'
+        },
+        {
+          id: 'IND-05',
+          objectiveId: 'OBJ-05',
+          macroprocess: 'Educación y Cambio de Comportamiento',
+          name: 'Adopción de Prácticas Clave de Alimentación Infantil e Higiene',
+          numeratorDesc: 'Madres/cuidadores que aplican al menos 4 de 5 prácticas clave verificadas',
+          denominatorDesc: 'Total de madres/cuidadores participantes en consejería domiciliaria',
+          meta: 85,
+          weight: 15,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'line'
+        },
+        {
+          id: 'IND-06',
+          objectiveId: 'OBJ-06',
+          macroprocess: 'Monitoreo, Evaluación y Calidad (MEAL)',
+          name: 'Confiabilidad y Oportunidad del Dato en Campo',
+          numeratorDesc: 'Registros auditados sin discrepancias entregados en fecha establecida',
+          denominatorDesc: 'Total de registros mensuales auditados del Sistema de Gestión',
+          meta: 95,
+          weight: 10,
+          dimensional: '%',
+          isPercentage: true,
+          chartType: 'pie'
+        }
+      ],
+      measurements: {}
+    };
+
+    // Generar datos históricos realistas de 5 años (2022 - 2026)
+    function seedHistoricalData() {
+      const baseProfiles = {
+        'IND-01': { denBase: 240, pctByYear: { 2022: 81, 2023: 84.5, 2024: 87.5, 2025: 90.2, 2026: 91.8 } },
+        'IND-02': { denBase: 1450, pctByYear: { 2022: 83, 2023: 86.2, 2024: 89.4, 2025: 92.1, 2026: 93.5 } },
+        'IND-03': { denBase: 980, pctByYear: { 2022: 72, 2023: 77.5, 2024: 81.8, 2025: 85.4, 2026: 87.2 } },
+        'IND-04': { denBase: 860, pctByYear: { 2022: 76, 2023: 80.5, 2024: 84.2, 2025: 87.8, 2026: 89.4 } },
+        'IND-05': { denBase: 1120, pctByYear: { 2022: 74, 2023: 78.8, 2024: 82.6, 2025: 85.9, 2026: 87.5 } },
+        'IND-06': { denBase: 320, pctByYear: { 2022: 88, 2023: 91.0, 2024: 93.5, 2025: 95.4, 2026: 96.8 } }
+      };
+
+      const seasonalOffsets = [-1.4, -0.8, 0.2, 0.6, 1.1, 0.9, -0.3, 0.4, 0.8, 1.2, 1.5, 1.0];
+
+      state.indicators.forEach(ind => {
+        if (state.measurements[ind.id]) return;
+        state.measurements[ind.id] = {};
+        const prof = baseProfiles[ind.id] || { denBase: 500, pctByYear: { 2022: 78, 2023: 82, 2024: 85, 2025: 88, 2026: 90 } };
+
+        YEARS.forEach(year => {
+          const yearFactor = 1 + (year - 2022) * 0.06;
+          const targetPct = prof.pctByYear[year] || 85;
+          state.measurements[ind.id][year] = MONTHS.map((_, idx) => {
+            if (year === 2026 && idx === 11) {
+              return { num: 0, den: 0 };
+            }
+            const den = Math.round(prof.denBase * yearFactor + ((idx % 4) * 12));
+            const pct = Math.min(99.5, Math.max(55, targetPct + seasonalOffsets[idx]));
+            const num = Math.round((pct / 100) * den);
+            return { num, den };
+          });
+        });
+      });
+    }
+
+    // =====================================================================
+    // CAPA DE SINCRONIZACIÓN MULTIUSUARIO EN TIEMPO REAL
+    // =====================================================================
+    function updateCloudSyncBadge(status, label) {
+      const badge = document.getElementById('cloud-sync-badge');
+      const dot = document.getElementById('cloud-sync-dot');
+      const text = document.getElementById('cloud-sync-text');
+      if (!badge || !dot || !text) return;
+
+      text.textContent = label;
+      if (status === 'online') {
+        badge.className = 'flex items-center gap-2 bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl border border-emerald-200 text-xs font-semibold';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      } else if (status === 'syncing') {
+        badge.className = 'flex items-center gap-2 bg-sky-50 text-sky-800 px-3 py-1.5 rounded-xl border border-sky-200 text-xs font-semibold';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-500 animate-ping';
+      } else {
+        badge.className = 'flex items-center gap-2 bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200 text-xs font-semibold';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+      }
+    }
+
+    function getPublicCollectionRef(colName) {
+      return collection(db, 'artifacts', appId, 'public', 'data', colName);
+    }
+
+    function getPublicDocRef(colName, docId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+    }
+
+    async function syncDocToCloud(colName, docId, payload) {
+      if (!isCloudReady || !cloudUser || !db) return;
+      try {
+        updateCloudSyncBadge('syncing', 'Guardando cambios...');
+        await setDoc(getPublicDocRef(colName, docId), payload);
+        updateCloudSyncBadge('online', 'Nube Sincronizada');
+      } catch (err) {
+        console.error(`Error sincronizando ${colName}/${docId}:`, err);
+        updateCloudSyncBadge('offline', 'Error de sincronización');
+        showToast('No se pudo sincronizar el cambio con la nube.', 'error');
+      }
+    }
+
+    async function deleteDocFromCloud(colName, docId) {
+      if (!isCloudReady || !cloudUser || !db) return;
+      try {
+        updateCloudSyncBadge('syncing', 'Actualizando nube...');
+        await deleteDoc(getPublicDocRef(colName, docId));
+        updateCloudSyncBadge('online', 'Nube Sincronizada');
+      } catch (err) {
+        console.error(`Error eliminando ${colName}/${docId}:`, err);
+        showToast('No se pudo eliminar el registro en la nube.', 'error');
+      }
+    }
+
+    async function seedCloudIfEmpty(collectionName, items, mapperFn) {
+      if (!isCloudReady || !cloudUser || !db) return;
+      for (const item of items) {
+        const { docId, data } = mapperFn(item);
+        await setDoc(getPublicDocRef(collectionName, docId), data);
+      }
+    }
+
+    async function initCloudSync() {
+      if (!firebaseConfig) {
+        updateCloudSyncBadge('offline', 'Modo Local (Sin Nube)');
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (initialAuthToken) {
+          const cred = await signInWithCustomToken(auth, initialAuthToken);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          cloudUser = cred.user;
+        }
+
+        if (!cloudUser) return;
+        isCloudReady = true;
+
+        const uidEl = document.getElementById('session-uid-display');
+        if (uidEl) uidEl.textContent = cloudUser.uid;
+
+        updateCloudSyncBadge('online', 'Nube Sincronizada');
+
+        // Suscripción en tiempo real a Usuarios
+        let seededUsers = false;
+        onSnapshot(getPublicCollectionRef('sig_users'), async (snapshot) => {
+          if (snapshot.empty && !seededUsers) {
+            seededUsers = true;
+            await seedCloudIfEmpty('sig_users', state.users, (u) => ({ docId: u.id, data: u }));
+            return;
+          }
+          if (!snapshot.empty) {
+            const cloudUsers = [];
+            snapshot.forEach(d => cloudUsers.push(d.data()));
+            cloudUsers.sort((a, b) => a.id.localeCompare(b.id));
+            state.users = cloudUsers;
+            if (state.currentUser) {
+              const updatedMe = state.users.find(u => u.id === state.currentUser.id);
+              if (updatedMe) state.currentUser = updatedMe;
+              if (state.activeRoute === 'usuarios') renderUsersView();
+            }
+          }
+        }, (err) => {
+          console.error('Error escuchando usuarios:', err);
+        });
+
+        // Suscripción en tiempo real a Políticas e Intenciones
+        let seededPolicies = false;
+        onSnapshot(getPublicCollectionRef('sig_policies'), async (snapshot) => {
+          if (snapshot.empty && !seededPolicies) {
+            seededPolicies = true;
+            await seedCloudIfEmpty('sig_policies', state.policies, (p) => ({ docId: p.id, data: p }));
+            return;
+          }
+          if (!snapshot.empty) {
+            const cloudPolicies = [];
+            snapshot.forEach(d => cloudPolicies.push(d.data()));
+            cloudPolicies.sort((a, b) => a.code.localeCompare(b.code));
+            state.policies = cloudPolicies;
+            if (state.currentUser) renderActiveRoute();
+          }
+        }, (err) => {
+          console.error('Error escuchando políticas:', err);
+        });
+
+        // Suscripción en tiempo real a Objetivos del SGC
+        let seededObjectives = false;
+        onSnapshot(getPublicCollectionRef('sig_objectives'), async (snapshot) => {
+          if (snapshot.empty && !seededObjectives) {
+            seededObjectives = true;
+            await seedCloudIfEmpty('sig_objectives', state.objectives, (o) => ({ docId: o.id, data: o }));
+            return;
+          }
+          if (!snapshot.empty) {
+            const cloudObjectives = [];
+            snapshot.forEach(d => cloudObjectives.push(d.data()));
+            cloudObjectives.sort((a, b) => a.code.localeCompare(b.code));
+            state.objectives = cloudObjectives;
+            if (state.currentUser) renderActiveRoute();
+          }
+        }, (err) => {
+          console.error('Error escuchando objetivos:', err);
+        });
+
+        // Suscripción en tiempo real a Indicadores de Desempeño
+        let seededIndicators = false;
+        onSnapshot(getPublicCollectionRef('sig_indicators'), async (snapshot) => {
+          if (snapshot.empty && !seededIndicators) {
+            seededIndicators = true;
+            await seedCloudIfEmpty('sig_indicators', state.indicators, (i) => ({ docId: i.id, data: i }));
+            return;
+          }
+          if (!snapshot.empty) {
+            const cloudIndicators = [];
+            snapshot.forEach(d => cloudIndicators.push(d.data()));
+            cloudIndicators.sort((a, b) => a.id.localeCompare(b.id));
+            state.indicators = cloudIndicators;
+            state.indicators.forEach(ind => {
+              if (!state.measurements[ind.id]) {
+                state.measurements[ind.id] = {};
+                YEARS.forEach(yr => {
+                  state.measurements[ind.id][yr] = MONTHS.map(() => ({ num: 0, den: 0 }));
+                });
+              }
+            });
+            populateMacroprocessFilter();
+            if (state.currentUser) renderActiveRoute();
+          }
+        }, (err) => {
+          console.error('Error escuchando indicadores:', err);
+        });
+
+        // Suscripción en tiempo real a Mediciones Mensuales (5 Años)
+        let seededMeasurements = false;
+        onSnapshot(getPublicCollectionRef('sig_measurements'), async (snapshot) => {
+          if (snapshot.empty && !seededMeasurements) {
+            seededMeasurements = true;
+            const entries = Object.keys(state.measurements).map(indId => ({
+              indicatorId: indId,
+              yearsJson: JSON.stringify(state.measurements[indId])
+            }));
+            await seedCloudIfEmpty('sig_measurements', entries, (item) => ({ docId: item.indicatorId, data: item }));
+            return;
+          }
+          if (!snapshot.empty) {
+            snapshot.forEach(d => {
+              const docData = d.data();
+              if (docData.indicatorId && docData.yearsJson) {
+                try {
+                  state.measurements[docData.indicatorId] = JSON.parse(docData.yearsJson);
+                } catch (parseErr) {
+                  console.error('Error parseando mediciones:', parseErr);
+                }
+              }
+            });
+            if (state.currentUser) renderActiveRoute();
+          }
+        }, (err) => {
+          console.error('Error escuchando mediciones:', err);
+        });
+
+      } catch (err) {
+        console.error('Error inicializando sincronización en la nube:', err);
+        updateCloudSyncBadge('offline', 'Modo Local');
+      }
+    }
+
+    function copySessionId() {
+      const uidEl = document.getElementById('session-uid-display');
+      if (!uidEl) return;
+      const temp = document.createElement('textarea');
+      temp.value = uidEl.textContent;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('ID de sesión copiado al portapapeles.');
+    }
+
+    // =====================================================================
+    // UTILIDADES DE CÁLCULO DE INDICADORES Y PERMISOS
+    // =====================================================================
+    function canEdit() {
+      return state.currentUser && (state.currentUser.role === 'Administrador' || state.currentUser.role === 'Editor');
+    }
+
+    function isAdmin() {
+      return state.currentUser && state.currentUser.role === 'Administrador';
+    }
+
+    function computeMonthValue(num, den, isPercentage = true) {
+      if (!den || den <= 0) return null;
+      const ratio = num / den;
+      return isPercentage ? Number((ratio * 100).toFixed(2)) : Number(ratio.toFixed(2));
+    }
+
+    function computeAnnualAverage(ind, year) {
+      const rows = state.measurements[ind.id]?.[year] || [];
+      let sum = 0;
+      let count = 0;
+      rows.forEach(r => {
+        const val = computeMonthValue(r.num, r.den, ind.isPercentage !== false);
+        if (val !== null) {
+          sum += val;
+          count++;
+        }
+      });
+      return count > 0 ? Number((sum / count).toFixed(2)) : 0;
+    }
+
+    function getStatusBadge(val, meta) {
+      if (val === null || val === 0) {
+        return { label: 'Sin Dato', cls: 'bg-slate-100 text-slate-600', color: '#94A3B8' };
+      }
+      const ratio = val / (meta || 1);
+      if (ratio >= 1) {
+        return { label: 'Cumple Meta', cls: 'bg-emerald-100 text-emerald-800', color: '#10B981' };
+      }
+      if (ratio >= 0.9) {
+        return { label: 'En Riesgo Leve', cls: 'bg-amber-100 text-amber-800', color: '#F59E0B' };
+      }
+      return { label: 'Bajo Meta', cls: 'bg-rose-100 text-rose-800', color: '#E11D48' };
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =====================================================================
+    // NOTIFICACIONES TOAST Y MODALES
+    // =====================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-gpn-navy text-white border-l-4 border-gpn-lime',
+        error: 'bg-rose-700 text-white border-l-4 border-rose-300',
+        info: 'bg-slate-800 text-white border-l-4 border-sky-400'
+      };
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2.5 fade-in ${colors[type] || colors.success}`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 3400);
+    }
+
+    function openFormModal(title, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('form-modal').classList.remove('hidden');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeFormModal() {
+      document.getElementById('form-modal').classList.add('hidden');
+      document.getElementById('modal-body').innerHTML = '';
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      openFormModal(title, `
+        <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(message)}</p>
+        <div class="flex justify-end gap-2.5 pt-4 border-t border-slate-200">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar</button>
+          <button type="button" id="confirm-modal-ok-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Confirmar</button>
+        </div>
+      `);
+      document.getElementById('confirm-modal-ok-btn').onclick = () => {
+        closeFormModal();
+        onConfirm();
+      };
+    }
+
+    // =====================================================================
+    // AUTENTICACIÓN Y REGISTRO DE USUARIOS
+    // =====================================================================
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      const btnLogin = document.getElementById('tab-login-btn');
+      const btnReg = document.getElementById('tab-register-btn');
+
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('register-error').classList.add('hidden');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        btnLogin.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-gpn-navy shadow-xs transition';
+        btnReg.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-gpn-navy transition';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        btnReg.className = 'flex-1 py-2 text-xs font-semibold rounded-lg bg-white text-gpn-navy shadow-xs transition';
+        btnLogin.className = 'flex-1 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:text-gpn-navy transition';
+      }
+    }
+
+    function fillDemoUser(username, password) {
+      switchAuthTab('login');
+      document.getElementById('login-username').value = username;
+      document.getElementById('login-password').value = password;
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+
+      const found = state.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+      if (!found) {
+        errBox.textContent = 'Usuario o contraseña incorrectos. Verifique sus credenciales.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!found.active) {
+        errBox.textContent = 'Esta cuenta de usuario se encuentra desactivada. Contacte al Administrador.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      enterApp(found);
+    }
+
+    function handlePublicRegister(e) {
+      e.preventDefault();
+      const fullname = document.getElementById('reg-fullname').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const role = document.getElementById('reg-role').value;
+      const area = document.getElementById('reg-area').value.trim();
+      const errBox = document.getElementById('register-error');
+
+      if (state.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        errBox.textContent = 'El nombre de usuario ya existe. Elija otro identificador.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = {
+        id: 'USR-' + Date.now(),
+        fullname,
+        username,
+        password,
+        role,
+        area,
+        active: true
+      };
+      state.users.push(newUser);
+      syncDocToCloud('sig_users', newUser.id, newUser);
+      showToast(`Usuario "${username}" creado y sincronizado.`);
+      enterApp(newUser);
+    }
+
+    function enterApp(user) {
+      state.currentUser = user;
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('sidebar-user-name').textContent = user.fullname;
+      document.getElementById('sidebar-user-role').textContent = `${user.role} · ${user.area}`;
+
+      populateMacroprocessFilter();
+      navigateTo('dashboard');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('login-password').value = '';
+    }
+
+    function toggleMobileMenu() {
+      const nav = document.getElementById('sidebar-nav');
+      nav.classList.toggle('hidden');
+      nav.classList.toggle('flex');
+    }
+
+    // =====================================================================
+    // NAVEGACIÓN Y FILTROS GLOBALES
+    // =====================================================================
+    const ROUTE_META = {
+      dashboard: {
+        title: 'Tablero Ejecutivo de Desempeño (Estilo Power BI)',
+        subtitle: 'Monitoreo integral de políticas, objetivos e indicadores de Guatemaltecos por la Nutrición'
+      },
+      datos: {
+        title: 'Registro Mensual e Histórico de 5 Años (2022–2026)',
+        subtitle: 'Ingreso editable de numerador y denominador mensual con análisis histórico quinquenal'
+      },
+      politicas: {
+        title: 'Política del Sistema de Gestión e Intenciones Separadas',
+        subtitle: 'Documentación de directrices institucionales e intenciones estratégicas desglosadas'
+      },
+      objetivos: {
+        title: 'Objetivos del Sistema de Gestión',
+        subtitle: 'Objetivos vinculados a cada política e intención institucional'
+      },
+      indicadores: {
+        title: 'Indicadores de Desempeño, Fórmulas y Visualización',
+        subtitle: 'Configuración de macroprocesos, metas, pesos, fórmulas y gráficos Power BI'
+      },
+      usuarios: {
+        title: 'Administración de Usuarios, Roles y Contraseñas',
+        subtitle: 'Gestión de credenciales y control de acceso colaborativo'
+      }
+    };
+
+    function navigateTo(route) {
+      state.activeRoute = route;
+
+      // Actualizar estilo activo del menú
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isTarget = btn.getAttribute('data-route') === route;
+        btn.className = isTarget
+          ? 'nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-gpn-lime text-gpn-navy shadow-xs'
+          : 'nav-item flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-white/10';
+      });
+
+      // Ocultar menú en móvil tras navegar
+      const nav = document.getElementById('sidebar-nav');
+      if (window.innerWidth < 1024 && nav.classList.contains('flex')) {
+        nav.classList.add('hidden');
+        nav.classList.remove('flex');
+      }
+
+      // Mostrar sección correspondiente
+      ['dashboard', 'politicas', 'objetivos', 'indicadores', 'datos', 'usuarios'].forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== route);
+      });
+
+      const meta = ROUTE_META[route] || ROUTE_META.dashboard;
+      document.getElementById('page-title').textContent = meta.title;
+      document.getElementById('page-subtitle').textContent = meta.subtitle;
+
+      renderActiveRoute();
+    }
+
+    function renderActiveRoute() {
+      switch (state.activeRoute) {
+        case 'dashboard': renderDashboardView(); break;
+        case 'politicas': renderPoliciesView(); break;
+        case 'objetivos': renderObjectivesView(); break;
+        case 'indicadores': renderIndicatorsView(); break;
+        case 'datos': renderDataEntryView(); break;
+        case 'usuarios': renderUsersView(); break;
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function populateMacroprocessFilter() {
+      const sel = document.getElementById('global-macro-select');
+      if (!sel) return;
+      const current = state.selectedMacro;
+      const macros = [...new Set(state.indicators.map(i => i.macroprocess))];
+      sel.innerHTML = `<option value="ALL">Todos los Macroprocesos (${macros.length})</option>` +
+        macros.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      sel.value = macros.includes(current) ? current : 'ALL';
+    }
+
+    function onGlobalFilterChange() {
+      state.selectedYear = parseInt(document.getElementById('global-year-select').value, 10);
+      state.selectedMacro = document.getElementById('global-macro-select').value;
+      const dataYearSel = document.getElementById('data-year-select');
+      if (dataYearSel) dataYearSel.value = String(state.selectedYear);
+      renderActiveRoute();
+    }
+
+    function getFilteredIndicators() {
+      if (state.selectedMacro === 'ALL') return state.indicators;
+      return state.indicators.filter(i => i.macroprocess === state.selectedMacro);
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 1: TABLERO POWER BI
+    // =====================================================================
+    function destroyChart(key) {
+      if (chartInstances[key]) {
+        chartInstances[key].destroy();
+        delete chartInstances[key];
+      }
+    }
+
+    function renderDashboardView() {
+      const year = state.selectedYear;
+      const indicators = getFilteredIndicators();
+      document.getElementById('badge-chart-year').textContent = String(year);
+
+      // Cálculo de KPIs globales
+      let totalWeight = 0;
+      let weightedScore = 0;
+      let meetingTargetCount = 0;
+
+      indicators.forEach(ind => {
+        const avg = computeAnnualAverage(ind, year);
+        const w = Number(ind.weight) || 0;
+        totalWeight += w;
+        const complianceRatio = ind.meta > 0 ? Math.min(1.15, avg / ind.meta) : 0;
+        weightedScore += complianceRatio * w;
+        if (avg >= ind.meta) meetingTargetCount++;
+      });
+
+      const globalIndex = totalWeight > 0 ? Number(((weightedScore / totalWeight) * 100).toFixed(1)) : 0;
+      const intentionsCount = state.policies.reduce((acc, p) => acc + (p.intentions?.length || 0), 0);
+
+      document.getElementById('dashboard-kpis').innerHTML = `
+        <div class="pbi-card pbi-kpi-accent p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Índice Global Ponderado (${year})</span>
+            <span class="p-2 rounded-lg bg-gpn-limeLight text-gpn-navy"><i data-lucide="trending-up" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-gpn-navy">${globalIndex}%</span>
+            <span class="text-xs font-semibold ${globalIndex >= 95 ? 'text-emerald-600' : 'text-amber-600'}">de cumplimiento</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Peso total evaluado: ${totalWeight}%</p>
+        </div>
+
+        <div class="pbi-card pbi-kpi-accent-navy p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Indicadores en Meta</span>
+            <span class="p-2 rounded-lg bg-slate-100 text-gpn-navy"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-gpn-navy">${meetingTargetCount} / ${indicators.length}</span>
+            <span class="text-xs font-semibold text-emerald-600">indicadores</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Filtro: ${state.selectedMacro === 'ALL' ? 'Todos los macroprocesos' : escapeHtml(state.selectedMacro)}</p>
+        </div>
+
+        <div class="pbi-card pbi-kpi-accent-teal p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Objetivos del SGC Activos</span>
+            <span class="p-2 rounded-lg bg-cyan-50 text-gpn-teal"><i data-lucide="target" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-gpn-navy">${state.objectives.length}</span>
+            <span class="text-xs font-semibold text-slate-500">objetivos vinculados</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Asociados a ${intentionsCount} intenciones de política</p>
+        </div>
+
+        <div class="pbi-card pbi-kpi-accent p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-500">Cobertura Histórica</span>
+            <span class="p-2 rounded-lg bg-gpn-limeLight text-gpn-navy"><i data-lucide="history" class="w-4 h-4"></i></span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-2xl font-extrabold text-gpn-navy">5 Años</span>
+            <span class="text-xs font-semibold text-gpn-navy">2022 – 2026</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">60 períodos mensuales por indicador</p>
+        </div>
+      `;
+
+      // Gráfico 1: Barras Agrupadas por Macroproceso (Resultado vs Meta)
+      const macroMap = {};
+      indicators.forEach(ind => {
+        if (!macroMap[ind.macroprocess]) {
+          macroMap[ind.macroprocess] = { sumVal: 0, sumMeta: 0, count: 0 };
+        }
+        macroMap[ind.macroprocess].sumVal += computeAnnualAverage(ind, year);
+        macroMap[ind.macroprocess].sumMeta += Number(ind.meta) || 0;
+        macroMap[ind.macroprocess].count += 1;
+      });
+
+      const macroLabels = Object.keys(macroMap);
+      const macroActuals = macroLabels.map(m => Number((macroMap[m].sumVal / macroMap[m].count).toFixed(1)));
+      const macroMetas = macroLabels.map(m => Number((macroMap[m].sumMeta / macroMap[m].count).toFixed(1)));
+
+      destroyChart('macroSummary');
+      const ctxMacro = document.getElementById('chart-macro-summary');
+      if (ctxMacro) {
+        chartInstances.macroSummary = new Chart(ctxMacro, {
+          type: 'bar',
+          data: {
+            labels: macroLabels.map(l => l.length > 26 ? l.slice(0, 24) + '…' : l),
+            datasets: [
+              {
+                label: `Resultado ${year} (%)`,
+                data: macroActuals,
+                backgroundColor: '#0B3547',
+                borderRadius: 6
+              },
+              {
+                label: 'Meta Esperada (%)',
+                data: macroMetas,
+                backgroundColor: '#8DC63F',
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { family: 'Inter', size: 11 } } }
+            },
+            scales: {
+              y: { beginAtZero: true, max: 105, grid: { color: '#F1F5F9' } },
+              x: { grid: { display: false }, ticks: { font: { size: 10 } } }
+            }
+          }
+        });
+      }
+
+      // Gráfico 2: Tendencia Mensual Consolidada
+      const monthlyIndex = MONTHS.map((_, mIdx) => {
+        let s = 0;
+        let c = 0;
+        indicators.forEach(ind => {
+          const cell = state.measurements[ind.id]?.[year]?.[mIdx];
+          if (cell) {
+            const val = computeMonthValue(cell.num, cell.den, ind.isPercentage !== false);
+            if (val !== null) {
+              s += val;
+              c++;
+            }
+          }
+        });
+        return c > 0 ? Number((s / c).toFixed(1)) : null;
+      });
+
+      destroyChart('monthlyTrend');
+      const ctxTrend = document.getElementById('chart-monthly-trend');
+      if (ctxTrend) {
+        chartInstances.monthlyTrend = new Chart(ctxTrend, {
+          type: 'line',
+          data: {
+            labels: MONTHS,
+            datasets: [
+              {
+                label: `Promedio Mensual ${year} (%)`,
+                data: monthlyIndex,
+                borderColor: '#0B3547',
+                backgroundColor: 'rgba(141, 198, 63, 0.22)',
+                fill: true,
+                tension: 0.35,
+                pointBackgroundColor: '#8DC63F',
+                pointBorderColor: '#0B3547',
+                pointRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'top', labels: { font: { family: 'Inter', size: 11 } } }
+            },
+            scales: {
+              y: { min: 60, max: 105, grid: { color: '#F1F5F9' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      // Tarjetas individuales por indicador respetando chartType ('bar', 'line', 'pie')
+      const cardsContainer = document.getElementById('dashboard-indicator-cards');
+      Object.keys(chartInstances).forEach(k => {
+        if (k.startsWith('cardChart_')) destroyChart(k);
+      });
+
+      cardsContainer.innerHTML = indicators.map(ind => {
+        const avg = computeAnnualAverage(ind, year);
+        const status = getStatusBadge(avg, ind.meta);
+        const obj = state.objectives.find(o => o.id === ind.objectiveId);
+        const chartBadgeLabel = ind.chartType === 'pie' ? 'Circular / Pie' : (ind.chartType === 'line' ? 'Líneas' : 'Barras');
+
+        return `
+          <div class="pbi-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-gpn-navy text-[10px] font-bold uppercase tracking-wide">
+                  ${escapeHtml(ind.macroprocess)}
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${status.cls}">
+                  ${status.label}
+                </span>
+              </div>
+              <h4 class="text-sm font-bold text-gpn-navy leading-snug mb-1">${escapeHtml(ind.name)}</h4>
+              <p class="text-[11px] text-slate-500 mb-3">
+                <strong>Objetivo:</strong> ${obj ? escapeHtml(obj.code + ' - ' + obj.name) : 'Sin asociar'}
+              </p>
+
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-center mb-3">
+                <div>
+                  <span class="block text-[10px] text-slate-400 font-semibold">Actual (${year})</span>
+                  <span class="text-sm font-extrabold text-gpn-navy">${avg}${escapeHtml(ind.dimensional)}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 font-semibold">Meta</span>
+                  <span class="text-sm font-extrabold text-gpn-limeDark">${ind.meta}${escapeHtml(ind.dimensional)}</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] text-slate-400 font-semibold">Peso</span>
+                  <span class="text-sm font-extrabold text-slate-700">${ind.weight}%</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1">
+                <span>Visualización Power BI: <strong class="text-gpn-navy">${chartBadgeLabel}</strong></span>
+                <button onclick="jumpToIndicatorData('${ind.id}')" class="text-gpn-navy hover:underline font-semibold">Ver datos →</button>
+              </div>
+              <div class="relative h-44 w-full">
+                <canvas id="canvas-card-${ind.id}"></canvas>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Renderizar el gráfico de cada tarjeta
+      indicators.forEach(ind => {
+        const canvas = document.getElementById(`canvas-card-${ind.id}`);
+        if (!canvas) return;
+        const rows = state.measurements[ind.id]?.[year] || [];
+        const monthlyVals = rows.map(r => computeMonthValue(r.num, r.den, ind.isPercentage !== false));
+        const avg = computeAnnualAverage(ind, year);
+
+        if (ind.chartType === 'pie') {
+          const achieved = Math.min(100, Math.max(0, avg));
+          const remaining = Math.max(0, Number((100 - achieved).toFixed(2)));
+          chartInstances[`cardChart_${ind.id}`] = new Chart(canvas, {
+            type: 'doughnut',
+            data: {
+              labels: [`Alcanzado (${achieved}%)`, `Brecha (${remaining}%)`],
+              datasets: [{
+                data: [achieved, remaining],
+                backgroundColor: ['#8DC63F', '#0B3547'],
+                borderWidth: 2,
+                borderColor: '#FFFFFF'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: { position: 'bottom', labels: { font: { size: 10 } } }
+              }
+            }
+          });
+        } else {
+          chartInstances[`cardChart_${ind.id}`] = new Chart(canvas, {
+            type: ind.chartType === 'line' ? 'line' : 'bar',
+            data: {
+              labels: MONTHS,
+              datasets: [
+                {
+                  label: `Resultado (${ind.dimensional})`,
+                  data: monthlyVals,
+                  backgroundColor: ind.chartType === 'line' ? 'rgba(141, 198, 63, 0.25)' : '#0B3547',
+                  borderColor: '#0B3547',
+                  borderWidth: 2,
+                  fill: ind.chartType === 'line',
+                  tension: 0.35,
+                  borderRadius: 4,
+                  pointRadius: 2.5
+                },
+                {
+                  label: 'Meta',
+                  data: MONTHS.map(() => ind.meta),
+                  type: 'line',
+                  borderColor: '#8DC63F',
+                  borderDash: [4, 4],
+                  borderWidth: 2,
+                  pointRadius: 0
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false }
+              },
+              scales: {
+                y: { beginAtZero: false, suggestedMin: 50, suggestedMax: 105, ticks: { font: { size: 9 } }, grid: { color: '#F1F5F9' } },
+                x: { ticks: { font: { size: 9 } }, grid: { display: false } }
+              }
+            }
+          });
+        }
+      });
+    }
+
+    function jumpToIndicatorData(indId) {
+      state.selectedIndicatorId = indId;
+      navigateTo('datos');
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 2: POLÍTICA E INTENCIONES SEPARADAS
+    // =====================================================================
+    function renderPoliciesView() {
+      const container = document.getElementById('policies-container');
+      container.innerHTML = state.policies.map(pol => {
+        const intentions = pol.intentions || [];
+        return `
+          <div class="pbi-card p-6 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200">
+              <div class="space-y-1 max-w-3xl">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-gpn-navy text-white text-xs font-bold">${escapeHtml(pol.code)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg bg-gpn-limeLight text-gpn-navy text-xs font-semibold">${escapeHtml(pol.version)}</span>
+                </div>
+                <h4 class="text-base font-bold text-gpn-navy pt-1">${escapeHtml(pol.title)}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(pol.description)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openIntentionModal('${pol.id}')" class="px-3 py-2 rounded-xl bg-gpn-lime hover:bg-gpn-limeDark text-gpn-navy text-xs font-bold flex items-center gap-1.5 transition">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i> Agregar Intención
+                </button>
+                <button onclick="openPolicyModal('${pol.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-gpn-navy text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Editar Política
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                Intenciones de la Política (${intentions.length} desglosadas)
+              </h5>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${intentions.map(intent => {
+                  const linkedObjs = state.objectives.filter(o => o.intentionId === intent.id);
+                  return `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between gap-3">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                          <span class="px-2 py-0.5 rounded bg-gpn-navy/10 text-gpn-navy text-[11px] font-bold">${escapeHtml(intent.code)}</span>
+                          <span class="text-[11px] font-semibold text-gpn-teal">${linkedObjs.length} objetivo(s) asociado(s)</span>
+                        </div>
+                        <h6 class="text-sm font-bold text-gpn-navy mb-1">${escapeHtml(intent.title)}</h6>
+                        <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(intent.detail)}</p>
+                      </div>
+                      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/80">
+                        <button onclick="openIntentionModal('${pol.id}', '${intent.id}')" class="text-xs font-semibold text-gpn-navy hover:underline">Editar</button>
+                        <button onclick="deleteIntention('${pol.id}', '${intent.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Eliminar</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPolicyModal(policyId = null) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      const pol = policyId ? state.policies.find(p => p.id === policyId) : null;
+      openFormModal(pol ? 'Editar Política Institucional' : 'Nueva Política Institucional', `
+        <form onsubmit="savePolicy(event, '${policyId || ''}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Código de Política</label>
+              <input id="pol-code" type="text" required value="${escapeHtml(pol?.code || 'POL-SIG-002')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Versión / Vigencia</label>
+              <input id="pol-version" type="text" required value="${escapeHtml(pol?.version || 'v1.0 - 2026')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Título de la Política</label>
+            <input id="pol-title" type="text" required value="${escapeHtml(pol?.title || '')}" placeholder="Ej. Política de Calidad e Impacto Nutricional" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Declaración General de la Política</label>
+            <textarea id="pol-desc" rows="4" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">${escapeHtml(pol?.description || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gpn-navy text-white text-xs font-semibold">Guardar Política</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function savePolicy(e, policyId) {
+      e.preventDefault();
+      const code = document.getElementById('pol-code').value.trim();
+      const version = document.getElementById('pol-version').value.trim();
+      const title = document.getElementById('pol-title').value.trim();
+      const description = document.getElementById('pol-desc').value.trim();
+
+      if (policyId) {
+        const pol = state.policies.find(p => p.id === policyId);
+        Object.assign(pol, { code, version, title, description });
+        syncDocToCloud('sig_policies', pol.id, pol);
+        showToast('Política actualizada y sincronizada.');
+      } else {
+        const newPol = {
+          id: 'POL-' + Date.now(),
+          code,
+          version,
+          title,
+          description,
+          intentions: []
+        };
+        state.policies.push(newPol);
+        syncDocToCloud('sig_policies', newPol.id, newPol);
+        showToast('Nueva política creada y sincronizada.');
+      }
+      closeFormModal();
+      renderActiveRoute();
+    }
+
+    function openIntentionModal(policyId, intentionId = null) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      const pol = state.policies.find(p => p.id === policyId);
+      const intent = intentionId ? pol?.intentions.find(i => i.id === intentionId) : null;
+      openFormModal(intent ? 'Editar Intención de Política' : 'Agregar Intención Separada', `
+        <form onsubmit="saveIntention(event, '${policyId}', '${intentionId || ''}')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Código de Intención</label>
+            <input id="int-code" type="text" required value="${escapeHtml(intent?.code || 'INT-1.' + ((pol?.intentions?.length || 0) + 1))}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Título de la Intención</label>
+            <input id="int-title" type="text" required value="${escapeHtml(intent?.title || '')}" placeholder="Ej. Prevención y Recuperación Nutricional" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción / Compromiso Específico</label>
+            <textarea id="int-detail" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">${escapeHtml(intent?.detail || '')}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gpn-navy text-white text-xs font-semibold">Guardar Intención</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveIntention(e, policyId, intentionId) {
+      e.preventDefault();
+      const pol = state.policies.find(p => p.id === policyId);
+      if (!pol) return;
+      const code = document.getElementById('int-code').value.trim();
+      const title = document.getElementById('int-title').value.trim();
+      const detail = document.getElementById('int-detail').value.trim();
+
+      if (intentionId) {
+        const intent = pol.intentions.find(i => i.id === intentionId);
+        Object.assign(intent, { code, title, detail });
+        syncDocToCloud('sig_policies', pol.id, pol);
+        showToast('Intención actualizada y sincronizada.');
+      } else {
+        pol.intentions.push({ id: 'INT-' + Date.now(), code, title, detail });
+        syncDocToCloud('sig_policies', pol.id, pol);
+        showToast('Intención agregada y sincronizada.');
+      }
+      closeFormModal();
+      renderActiveRoute();
+    }
+
+    function deleteIntention(policyId, intentionId) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      const hasObjs = state.objectives.some(o => o.intentionId === intentionId);
+      if (hasObjs) {
+        showToast('No puede eliminar esta intención porque tiene objetivos asociados.', 'error');
+        return;
+      }
+      showConfirmModal('Eliminar Intención', '¿Desea eliminar esta intención de la política?', () => {
+        const pol = state.policies.find(p => p.id === policyId);
+        pol.intentions = pol.intentions.filter(i => i.id !== intentionId);
+        syncDocToCloud('sig_policies', pol.id, pol);
+        showToast('Intención eliminada.', 'info');
+        renderActiveRoute();
+      });
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 3: OBJETIVOS DEL SISTEMA DE GESTIÓN
+    // =====================================================================
+    function renderObjectivesView() {
+      const filterSel = document.getElementById('filter-obj-policy');
+      const currentFilter = filterSel.value;
+      filterSel.innerHTML = `<option value="ALL">Todas las Políticas</option>` +
+        state.policies.map(p => `<option value="${p.id}">${escapeHtml(p.code)} - ${escapeHtml(p.title)}</option>`).join('');
+      if (state.policies.some(p => p.id === currentFilter)) filterSel.value = currentFilter;
+
+      const list = filterSel.value === 'ALL'
+        ? state.objectives
+        : state.objectives.filter(o => o.policyId === filterSel.value);
+
+      const container = document.getElementById('objectives-container');
+      container.innerHTML = list.map(obj => {
+        const pol = state.policies.find(p => p.id === obj.policyId);
+        const intent = pol?.intentions?.find(i => i.id === obj.intentionId);
+        const linkedInds = state.indicators.filter(i => i.objectiveId === obj.id);
+
+        return `
+          <div class="pbi-card p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-gpn-navy text-white text-xs font-bold">${escapeHtml(obj.code)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-gpn-limeLight text-gpn-navy text-[11px] font-bold">${linkedInds.length} indicador(es)</span>
+              </div>
+              <h4 class="text-sm font-bold text-gpn-navy mb-1.5">${escapeHtml(obj.name)}</h4>
+              <p class="text-xs text-slate-600 leading-relaxed mb-3">${escapeHtml(obj.description)}</p>
+
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-[11px]">
+                <div><strong class="text-gpn-navy">Política:</strong> ${pol ? escapeHtml(pol.code + ' · ' + pol.title) : 'N/A'}</div>
+                <div><strong class="text-gpn-teal">Intención Asociada:</strong> ${intent ? escapeHtml(intent.code + ' · ' + intent.title) : 'N/A'}</div>
+                <div><strong class="text-slate-700">Responsable:</strong> ${escapeHtml(obj.owner)} · <strong>Plazo:</strong> ${escapeHtml(obj.deadline)}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+              <button onclick="openObjectiveModal('${obj.id}')" class="text-xs font-semibold text-gpn-navy hover:underline flex items-center gap-1">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Editar
+              </button>
+              <button onclick="deleteObjective('${obj.id}')" class="text-xs font-semibold text-rose-600 hover:underline flex items-center gap-1">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Eliminar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openObjectiveModal(objId = null) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      const obj = objId ? state.objectives.find(o => o.id === objId) : null;
+      const defaultPolId = obj?.policyId || state.policies[0]?.id || '';
+
+      openFormModal(obj ? 'Editar Objetivo del Sistema de Gestión' : 'Nuevo Objetivo del Sistema de Gestión', `
+        <form onsubmit="saveObjective(event, '${objId || ''}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Código del Objetivo</label>
+              <input id="obj-code" type="text" required value="${escapeHtml(obj?.code || 'OBJ-SGC-0' + (state.objectives.length + 1))}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha Límite</label>
+              <input id="obj-deadline" type="date" required value="${escapeHtml(obj?.deadline || '2026-12-31')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Política Asociada</label>
+            <select id="obj-policy-select" onchange="updateModalIntentionsSelect()" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+              ${state.policies.map(p => `<option value="${p.id}" ${p.id === defaultPolId ? 'selected' : ''}>${escapeHtml(p.code)} - ${escapeHtml(p.title)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Intención Específica de la Política</label>
+            <select id="obj-intention-select" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre del Objetivo</label>
+            <input id="obj-name" type="text" required value="${escapeHtml(obj?.name || '')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción / Alcance</label>
+            <textarea id="obj-desc" rows="3" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl">${escapeHtml(obj?.description || '')}</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Responsable del Objetivo</label>
+            <input id="obj-owner" type="text" required value="${escapeHtml(obj?.owner || '')}" placeholder="Ej. Coordinación Nutricional" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gpn-navy text-white text-xs font-semibold">Guardar Objetivo</button>
+          </div>
+        </form>
+      `);
+      updateModalIntentionsSelect(obj?.intentionId || '');
+    }
+
+    function updateModalIntentionsSelect(selectedIntentId = '') {
+      const polId = document.getElementById('obj-policy-select')?.value;
+      const intSel = document.getElementById('obj-intention-select');
+      if (!intSel) return;
+      const pol = state.policies.find(p => p.id === polId);
+      const intents = pol?.intentions || [];
+      intSel.innerHTML = intents.map(i => `<option value="${i.id}" ${i.id === selectedIntentId ? 'selected' : ''}>${escapeHtml(i.code)} - ${escapeHtml(i.title)}</option>`).join('');
+    }
+
+    function saveObjective(e, objId) {
+      e.preventDefault();
+      const code = document.getElementById('obj-code').value.trim();
+      const deadline = document.getElementById('obj-deadline').value;
+      const policyId = document.getElementById('obj-policy-select').value;
+      const intentionId = document.getElementById('obj-intention-select').value;
+      const name = document.getElementById('obj-name').value.trim();
+      const description = document.getElementById('obj-desc').value.trim();
+      const owner = document.getElementById('obj-owner').value.trim();
+
+      if (objId) {
+        const obj = state.objectives.find(o => o.id === objId);
+        Object.assign(obj, { code, policyId, intentionId, name, description, owner, deadline });
+        syncDocToCloud('sig_objectives', obj.id, obj);
+        showToast('Objetivo actualizado y sincronizado.');
+      } else {
+        const newObj = { id: 'OBJ-' + Date.now(), code, policyId, intentionId, name, description, owner, deadline };
+        state.objectives.push(newObj);
+        syncDocToCloud('sig_objectives', newObj.id, newObj);
+        showToast('Objetivo creado y sincronizado.');
+      }
+      closeFormModal();
+      renderActiveRoute();
+    }
+
+    function deleteObjective(objId) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      if (state.indicators.some(i => i.objectiveId === objId)) {
+        showToast('No se puede eliminar: existen indicadores vinculados a este objetivo.', 'error');
+        return;
+      }
+      showConfirmModal('Eliminar Objetivo', '¿Está seguro de eliminar este objetivo del Sistema de Gestión?', () => {
+        state.objectives = state.objectives.filter(o => o.id !== objId);
+        deleteDocFromCloud('sig_objectives', objId);
+        showToast('Objetivo eliminado.', 'info');
+        renderActiveRoute();
+      });
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 4: INDICADORES DE DESEMPEÑO Y FÓRMULAS
+    // =====================================================================
+    function renderIndicatorsView() {
+      const list = getFilteredIndicators();
+      const container = document.getElementById('indicators-container');
+
+      container.innerHTML = list.map(ind => {
+        const obj = state.objectives.find(o => o.id === ind.objectiveId);
+        const avg = computeAnnualAverage(ind, state.selectedYear);
+        const status = getStatusBadge(avg, ind.meta);
+        const chartLabel = ind.chartType === 'pie' ? 'Circular / Pie' : (ind.chartType === 'line' ? 'Líneas' : 'Barras');
+
+        return `
+          <div class="pbi-card p-5">
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-3 border-b border-slate-200">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded-md bg-gpn-navy text-white text-[11px] font-bold">${escapeHtml(ind.macroprocess)}</span>
+                  <span class="px-2.5 py-0.5 rounded-md bg-gpn-limeLight text-gpn-navy text-[11px] font-bold">Gráfico: ${chartLabel}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${status.cls}">${avg}${escapeHtml(ind.dimensional)} (${status.label})</span>
+                </div>
+                <h4 class="text-base font-bold text-gpn-navy">${escapeHtml(ind.name)}</h4>
+                <p class="text-xs text-slate-500">Objetivo Asociado: <strong>${obj ? escapeHtml(obj.code + ' - ' + obj.name) : 'N/A'}</strong></p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="jumpToIndicatorData('${ind.id}')" class="px-3 py-1.5 rounded-xl bg-gpn-lime hover:bg-gpn-limeDark text-gpn-navy text-xs font-bold transition">
+                  Registrar Datos
+                </button>
+                <button onclick="openIndicatorModal('${ind.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-gpn-navy text-xs font-semibold transition">
+                  Editar
+                </button>
+                <button onclick="deleteIndicator('${ind.id}')" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+                  Eliminar
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 grid grid-cols-1 md:grid-cols-12 gap-3 text-xs">
+              <div class="md:col-span-6 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <span class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Fórmula de Cálculo (Numerador / Denominador)</span>
+                <p class="text-slate-700"><strong>Numerador:</strong> ${escapeHtml(ind.numeratorDesc)}</p>
+                <p class="text-slate-700 mt-0.5"><strong>Denominador:</strong> ${escapeHtml(ind.denominatorDesc)}</p>
+              </div>
+              <div class="md:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center items-center">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Meta</span>
+                <span class="text-base font-extrabold text-gpn-navy">${ind.meta}${escapeHtml(ind.dimensional)}</span>
+              </div>
+              <div class="md:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center items-center">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Peso</span>
+                <span class="text-base font-extrabold text-gpn-limeDark">${ind.weight}%</span>
+              </div>
+              <div class="md:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-center items-center">
+                <span class="text-[10px] font-bold uppercase text-slate-400">Dimensional</span>
+                <span class="text-base font-extrabold text-slate-700">${escapeHtml(ind.dimensional)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openIndicatorModal(indId = null) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      const ind = indId ? state.indicators.find(i => i.id === indId) : null;
+
+      openFormModal(ind ? 'Editar Indicador de Desempeño' : 'Crear Nuevo Indicador de Desempeño', `
+        <form onsubmit="saveIndicator(event, '${indId || ''}')" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Objetivo del Sistema de Gestión Asociado</label>
+            <select id="ind-objective" required class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+              ${state.objectives.map(o => `<option value="${o.id}" ${o.id === ind?.objectiveId ? 'selected' : ''}>${escapeHtml(o.code)} - ${escapeHtml(o.name)}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre de Macroproceso</label>
+              <input id="ind-macro" type="text" required value="${escapeHtml(ind?.macroprocess || 'Atención Primaria en Salud y Nutrición')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Gráfico (Estilo Power BI)</label>
+              <select id="ind-chart-type" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="bar" ${ind?.chartType === 'bar' ? 'selected' : ''}>Gráfico de Barras</option>
+                <option value="line" ${ind?.chartType === 'line' ? 'selected' : ''}>Gráfico de Líneas</option>
+                <option value="pie" ${ind?.chartType === 'pie' ? 'selected' : ''}>Gráfico Circular (Pie / Dona)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre del Indicador</label>
+            <input id="ind-name" type="text" required value="${escapeHtml(ind?.name || '')}" placeholder="Ej. Tasa de Recuperación Nutricional" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Fórmula: Numerador</label>
+              <input id="ind-num-desc" type="text" required value="${escapeHtml(ind?.numeratorDesc || '')}" placeholder="Descripción del numerador" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Fórmula: Denominador</label>
+              <input id="ind-den-desc" type="text" required value="${escapeHtml(ind?.denominatorDesc || '')}" placeholder="Descripción del denominador" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Meta</label>
+              <input id="ind-meta" type="number" step="0.01" required value="${ind?.meta ?? 90}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Peso (%)</label>
+              <input id="ind-weight" type="number" step="0.1" required value="${ind?.weight ?? 15}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Dimensional (%)</label>
+              <input id="ind-dim" type="text" required value="${escapeHtml(ind?.dimensional || '%')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gpn-navy text-white text-xs font-semibold">Guardar Indicador</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveIndicator(e, indId) {
+      e.preventDefault();
+      const objectiveId = document.getElementById('ind-objective').value;
+      const macroprocess = document.getElementById('ind-macro').value.trim();
+      const chartType = document.getElementById('ind-chart-type').value;
+      const name = document.getElementById('ind-name').value.trim();
+      const numeratorDesc = document.getElementById('ind-num-desc').value.trim();
+      const denominatorDesc = document.getElementById('ind-den-desc').value.trim();
+      const meta = parseFloat(document.getElementById('ind-meta').value) || 0;
+      const weight = parseFloat(document.getElementById('ind-weight').value) || 0;
+      const dimensional = document.getElementById('ind-dim').value.trim() || '%';
+      const isPercentage = dimensional.includes('%');
+
+      if (indId) {
+        const ind = state.indicators.find(i => i.id === indId);
+        Object.assign(ind, { objectiveId, macroprocess, name, numeratorDesc, denominatorDesc, meta, weight, dimensional, isPercentage, chartType });
+        syncDocToCloud('sig_indicators', ind.id, ind);
+        showToast('Indicador actualizado y sincronizado.');
+      } else {
+        const newId = 'IND-' + String(state.indicators.length + 1).padStart(2, '0') + '-' + Math.floor(Math.random() * 90 + 10);
+        const newInd = {
+          id: newId,
+          objectiveId,
+          macroprocess,
+          name,
+          numeratorDesc,
+          denominatorDesc,
+          meta,
+          weight,
+          dimensional,
+          isPercentage,
+          chartType
+        };
+        state.indicators.push(newInd);
+        state.measurements[newId] = {};
+        YEARS.forEach(yr => {
+          state.measurements[newId][yr] = MONTHS.map(() => ({ num: 0, den: 0 }));
+        });
+        syncDocToCloud('sig_indicators', newInd.id, newInd);
+        syncDocToCloud('sig_measurements', newId, {
+          indicatorId: newId,
+          yearsJson: JSON.stringify(state.measurements[newId])
+        });
+        state.selectedIndicatorId = newId;
+        showToast('Nuevo indicador creado y sincronizado en la nube.');
+      }
+      populateMacroprocessFilter();
+      closeFormModal();
+      renderActiveRoute();
+    }
+
+    function deleteIndicator(indId) {
+      if (!canEdit()) { showToast('Su rol es de solo lectura.', 'error'); return; }
+      showConfirmModal('Eliminar Indicador', '¿Desea eliminar este indicador y sus registros históricos?', () => {
+        state.indicators = state.indicators.filter(i => i.id !== indId);
+        delete state.measurements[indId];
+        deleteDocFromCloud('sig_indicators', indId);
+        deleteDocFromCloud('sig_measurements', indId);
+        if (state.selectedIndicatorId === indId) state.selectedIndicatorId = state.indicators[0]?.id || '';
+        populateMacroprocessFilter();
+        showToast('Indicador eliminado.', 'info');
+        renderActiveRoute();
+      });
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 5: REGISTRO MENSUAL E HISTÓRICO 5 AÑOS
+    // =====================================================================
+    function syncYearFromDataView() {
+      const yr = parseInt(document.getElementById('data-year-select').value, 10);
+      state.selectedYear = yr;
+      document.getElementById('global-year-select').value = String(yr);
+      renderDataEntryView();
+    }
+
+    function renderDataEntryView() {
+      const indSel = document.getElementById('data-indicator-select');
+      const yearSel = document.getElementById('data-year-select');
+
+      indSel.innerHTML = state.indicators.map(i =>
+        `<option value="${i.id}" ${i.id === state.selectedIndicatorId ? 'selected' : ''}>${escapeHtml(i.macroprocess)} — ${escapeHtml(i.name)}</option>`
+      ).join('');
+
+      if (!state.indicators.some(i => i.id === state.selectedIndicatorId) && state.indicators.length > 0) {
+        state.selectedIndicatorId = state.indicators[0].id;
+      }
+      indSel.value = state.selectedIndicatorId;
+      yearSel.value = String(state.selectedYear);
+
+      const ind = state.indicators.find(i => i.id === state.selectedIndicatorId);
+      if (!ind) return;
+
+      const year = state.selectedYear;
+      const rows = state.measurements[ind.id]?.[year] || MONTHS.map(() => ({ num: 0, den: 0 }));
+      const avg = computeAnnualAverage(ind, year);
+      const editable = canEdit();
+
+      document.getElementById('data-indicator-meta-box').innerHTML = `
+        <div><span class="block text-[10px] font-bold uppercase text-slate-400">Macroproceso</span><strong class="text-gpn-navy">${escapeHtml(ind.macroprocess)}</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-400">Fórmula</span><span class="text-slate-700">${escapeHtml(ind.numeratorDesc)} / ${escapeHtml(ind.denominatorDesc)}</span></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-400">Meta / Peso</span><strong class="text-gpn-navy">${ind.meta}${escapeHtml(ind.dimensional)} · Peso ${ind.weight}%</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-400">Promedio Anual (${year})</span><strong class="text-base text-gpn-limeDark">${avg}${escapeHtml(ind.dimensional)}</strong></div>
+      `;
+
+      document.getElementById('monthly-data-tbody').innerHTML = MONTHS.map((mName, idx) => {
+        const cell = rows[idx] || { num: 0, den: 0 };
+        const val = computeMonthValue(cell.num, cell.den, ind.isPercentage !== false);
+        const status = getStatusBadge(val, ind.meta);
+
+        return `
+          <tr class="hover:bg-slate-50/90">
+            <td class="py-2.5 px-3.5 font-bold text-gpn-navy">${mName} ${year}</td>
+            <td class="py-2 px-3.5">
+              <input type="number" step="any" min="0" value="${cell.num}" ${editable ? '' : 'disabled'}
+                onchange="updateMonthlyCell('${ind.id}', ${year}, ${idx}, 'num', this.value)"
+                class="w-28 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-gpn-navy focus:ring-2 focus:ring-gpn-lime disabled:bg-slate-100" />
+            </td>
+            <td class="py-2 px-3.5">
+              <input type="number" step="any" min="0" value="${cell.den}" ${editable ? '' : 'disabled'}
+                onchange="updateMonthlyCell('${ind.id}', ${year}, ${idx}, 'den', this.value)"
+                class="w-28 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-gpn-navy focus:ring-2 focus:ring-gpn-lime disabled:bg-slate-100" />
+            </td>
+            <td class="py-2.5 px-3.5 font-extrabold text-gpn-navy">
+              ${val !== null ? val + escapeHtml(ind.dimensional) : '—'}
+            </td>
+            <td class="py-2.5 px-3.5 font-semibold text-slate-600">${ind.meta}${escapeHtml(ind.dimensional)}</td>
+            <td class="py-2.5 px-3.5">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${status.cls}">${status.label}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Gráfico 1: Mensual del indicador
+      const chartLabel = ind.chartType === 'pie' ? 'Circular / Pie' : (ind.chartType === 'line' ? 'Líneas' : 'Barras');
+      document.getElementById('data-chart-type-badge').textContent = chartLabel;
+
+      destroyChart('singleMonthly');
+      const ctxSingle = document.getElementById('chart-single-monthly');
+      if (ctxSingle) {
+        const monthlyVals = rows.map(r => computeMonthValue(r.num, r.den, ind.isPercentage !== false));
+        if (ind.chartType === 'pie') {
+          const achieved = Math.min(100, Math.max(0, avg));
+          const rem = Math.max(0, Number((100 - achieved).toFixed(2)));
+          chartInstances.singleMonthly = new Chart(ctxSingle, {
+            type: 'pie',
+            data: {
+              labels: [`Cumplimiento Anual (${achieved}%)`, `Brecha (${rem}%)`],
+              datasets: [{ data: [achieved, rem], backgroundColor: ['#8DC63F', '#0B3547'] }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+          });
+        } else {
+          chartInstances.singleMonthly = new Chart(ctxSingle, {
+            type: ind.chartType === 'line' ? 'line' : 'bar',
+            data: {
+              labels: MONTHS,
+              datasets: [
+                {
+                  label: `Resultado ${year} (${ind.dimensional})`,
+                  data: monthlyVals,
+                  backgroundColor: ind.chartType === 'line' ? 'rgba(141, 198, 63, 0.25)' : '#0B3547',
+                  borderColor: '#0B3547',
+                  fill: ind.chartType === 'line',
+                  tension: 0.35,
+                  borderRadius: 6
+                },
+                {
+                  label: 'Meta',
+                  data: MONTHS.map(() => ind.meta),
+                  type: 'line',
+                  borderColor: '#8DC63F',
+                  borderDash: [5, 5],
+                  pointRadius: 0
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { y: { beginAtZero: false, suggestedMin: 50, suggestedMax: 105 } }
+            }
+          });
+        }
+      }
+
+      // Gráfico 2: Comparativo Histórico 5 Años (2022 - 2026)
+      destroyChart('single5Years');
+      const ctx5Y = document.getElementById('chart-single-5years');
+      if (ctx5Y) {
+        const yearAvgs = YEARS.map(y => computeAnnualAverage(ind, y));
+        chartInstances.single5Years = new Chart(ctx5Y, {
+          type: 'bar',
+          data: {
+            labels: YEARS.map(String),
+            datasets: [
+              {
+                label: `Promedio Anual (${ind.dimensional})`,
+                data: yearAvgs,
+                backgroundColor: ['#64748B', '#475569', '#1D8A99', '#0B3547', '#8DC63F'],
+                borderRadius: 6
+              },
+              {
+                label: 'Meta',
+                data: YEARS.map(() => ind.meta),
+                type: 'line',
+                borderColor: '#E11D48',
+                borderDash: [4, 4],
+                pointRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: false, suggestedMin: 50, suggestedMax: 105 } }
+          }
+        });
+      }
+    }
+
+    function updateMonthlyCell(indId, year, monthIndex, field, rawVal) {
+      if (!canEdit()) return;
+      const val = Math.max(0, parseFloat(rawVal) || 0);
+      state.measurements[indId][year][monthIndex][field] = val;
+      syncDocToCloud('sig_measurements', indId, {
+        indicatorId: indId,
+        yearsJson: JSON.stringify(state.measurements[indId])
+      });
+      showToast(`Dato de ${MONTHS[monthIndex]} ${year} guardado y sincronizado.`);
+      renderDataEntryView();
+    }
+
+    function exportMonthlyCSV() {
+      const ind = state.indicators.find(i => i.id === state.selectedIndicatorId);
+      if (!ind) return;
+      const year = state.selectedYear;
+      const rows = state.measurements[ind.id]?.[year] || [];
+      let csv = 'Indicador,Macroproceso,Año,Mes,Numerador,Denominador,Resultado,Meta\n';
+      MONTHS.forEach((m, idx) => {
+        const c = rows[idx] || { num: 0, den: 0 };
+        const val = computeMonthValue(c.num, c.den, ind.isPercentage !== false) ?? '';
+        csv += `"${ind.name}","${ind.macroprocess}",${year},${m},${c.num},${c.den},${val},${ind.meta}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `GPN_${ind.id}_${year}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo CSV descargado.');
+    }
+
+    function exportSystemJSON() {
+      const payload = {
+        organization: 'Guatemaltecos por la Nutrición',
+        exportedAt: new Date().toISOString(),
+        policies: state.policies,
+        objectives: state.objectives,
+        indicators: state.indicators,
+        measurements: state.measurements
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SIG_GPN_Respaldo_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON institucional descargado.');
+    }
+
+    // =====================================================================
+    // RENDERIZADO VISTA 6: ADMINISTRACIÓN DE USUARIOS Y CONTRASEÑAS
+    // =====================================================================
+    function renderUsersView() {
+      const tbody = document.getElementById('users-tbody');
+      const adminPrivilege = isAdmin();
+
+      tbody.innerHTML = state.users.map(u => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-bold text-gpn-navy">${escapeHtml(u.fullname)}</td>
+          <td class="py-3 px-4 font-mono text-slate-700">${escapeHtml(u.username)}</td>
+          <td class="py-3 px-4 font-mono text-slate-500">${adminPrivilege ? escapeHtml(u.password) : '••••••••'}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'Administrador' ? 'bg-gpn-navy text-white' : 'bg-gpn-limeLight text-gpn-navy'}">
+              ${escapeHtml(u.role)}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(u.area)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${u.active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${u.active ? 'Activo' : 'Inactivo'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right space-x-2">
+            ${adminPrivilege ? `
+              <button onclick="openUserModal('${u.id}')" class="text-xs font-semibold text-gpn-navy hover:underline">Editar</button>
+              ${u.username !== 'admin' ? `<button onclick="toggleUserActive('${u.id}')" class="text-xs font-semibold text-amber-700 hover:underline">${u.active ? 'Desactivar' : 'Activar'}</button>` : ''}
+            ` : '<span class="text-[11px] text-slate-400">Solo Admin</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openUserModal(userId = null) {
+      if (!isAdmin()) { showToast('Solo el rol Administrador puede gestionar usuarios.', 'error'); return; }
+      const u = userId ? state.users.find(x => x.id === userId) : null;
+
+      openFormModal(u ? 'Editar Usuario y Contraseña' : 'Crear Nuevo Usuario', `
+        <form onsubmit="saveUserAccount(event, '${userId || ''}')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre Completo</label>
+              <input id="usr-fullname" type="text" required value="${escapeHtml(u?.fullname || '')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Usuario de Acceso</label>
+              <input id="usr-username" type="text" required value="${escapeHtml(u?.username || '')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+              <input id="usr-password" type="text" required minlength="4" value="${escapeHtml(u?.password || '')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Rol</label>
+              <select id="usr-role" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl bg-white">
+                <option value="Editor" ${u?.role === 'Editor' ? 'selected' : ''}>Editor</option>
+                <option value="Administrador" ${u?.role === 'Administrador' ? 'selected' : ''}>Administrador</option>
+                <option value="Consultor" ${u?.role === 'Consultor' ? 'selected' : ''}>Consultor</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Área / Macroproceso</label>
+            <input id="usr-area" type="text" required value="${escapeHtml(u?.area || '')}" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl" />
+          </div>
+
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+            <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold">Cancelar</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gpn-navy text-white text-xs font-semibold">Guardar Usuario</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveUserAccount(e, userId) {
+      e.preventDefault();
+      const fullname = document.getElementById('usr-fullname').value.trim();
+      const username = document.getElementById('usr-username').value.trim();
+      const password = document.getElementById('usr-password').value;
+      const role = document.getElementById('usr-role').value;
+      const area = document.getElementById('usr-area').value.trim();
+
+      if (userId) {
+        const u = state.users.find(x => x.id === userId);
+        Object.assign(u, { fullname, username, password, role, area });
+        syncDocToCloud('sig_users', u.id, u);
+        showToast('Cuenta de usuario actualizada y sincronizada.');
+      } else {
+        if (state.users.some(x => x.username.toLowerCase() === username.toLowerCase())) {
+          showToast('Ese nombre de usuario ya está en uso.', 'error');
+          return;
+        }
+        const newUser = { id: 'USR-' + Date.now(), fullname, username, password, role, area, active: true };
+        state.users.push(newUser);
+        syncDocToCloud('sig_users', newUser.id, newUser);
+        showToast(`Usuario "${username}" creado y sincronizado.`);
+      }
+      closeFormModal();
+      renderUsersView();
+    }
+
+    function toggleUserActive(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (u) {
+        u.active = !u.active;
+        syncDocToCloud('sig_users', u.id, u);
+        showToast(`Usuario ${u.active ? 'activado' : 'desactivado'}.`, 'info');
+        renderUsersView();
+      }
+    }
+
+    // Exponer funciones al ámbito global para eventos HTML
+    Object.assign(window, {
+      closeFormModal,
+      switchAuthTab,
+      handleLogin,
+      fillDemoUser,
+      handlePublicRegister,
+      toggleMobileMenu,
+      navigateTo,
+      exportSystemJSON,
+      handleLogout,
+      onGlobalFilterChange,
+      openPolicyModal,
+      openIntentionModal,
+      openObjectiveModal,
+      updateModalIntentionsSelect,
+      renderObjectivesView,
+      openIndicatorModal,
+      exportMonthlyCSV,
+      renderDataEntryView,
+      syncYearFromDataView,
+      openUserModal,
+      jumpToIndicatorData,
+      savePolicy,
+      saveIntention,
+      deleteIntention,
+      saveObjective,
+      deleteObjective,
+      saveIndicator,
+      deleteIndicator,
+      updateMonthlyCell,
+      saveUserAccount,
+      toggleUserActive,
+      copySessionId
+    });
+
+    // Inicialización al cargar la página
+    function initApp() {
+      seedHistoricalData();
+      if (window.lucide) window.lucide.createIcons();
+      initCloudSync();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
